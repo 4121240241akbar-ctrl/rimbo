@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIMBO · Register Utang Tanam Jalur</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#15305C;--blue:#2F6DB5;--red:#A31621;--green:#385723;--grey:#5F6672;--light:#F1F2F4;--border:#DADDE3;--ink:#1F2329;--pale:#E8EEF7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--light);font-size:15px;line-height:1.5}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#fff;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.logo{font-weight:800;font-size:26px;letter-spacing:1px}
+.logo small{display:block;font-size:11px;font-weight:500;letter-spacing:.3px;opacity:.75;margin-top:-4px}
+.nav{margin-top:18px;display:flex;flex-direction:column;gap:4px}
+.nav button{all:unset;cursor:pointer;padding:10px 12px;border-radius:6px;font-weight:600;font-size:14px;display:flex;gap:10px;align-items:center;color:#cfd9ea}
+.nav button .n{width:24px;height:24px;border-radius:50%;border:1.5px solid #7d93b8;display:grid;place-items:center;font-size:11px}
+.nav button.on{background:#fff;color:var(--navy)}
+.nav button.on .n{border-color:var(--navy);background:var(--navy);color:#fff}
+.nav .akar{font-size:10.5px;font-weight:500;opacity:.8;display:block}
+.side-foot{margin-top:auto;font-size:11px;opacity:.75;border-top:1px solid #2e4a78;padding-top:10px}
+.sim{display:inline-block;background:#fff3cd;color:#7a5a00;font-weight:700;font-size:11px;padding:2px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+main{padding:26px 30px;max-width:1150px}
+h1{font-size:28px;color:var(--navy);line-height:1.2}
+h2{font-size:20px;color:var(--navy);margin-bottom:6px}
+.lead{color:var(--grey);margin:6px 0 18px;max-width:780px}
+.card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:18px;margin-bottom:16px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.kpi{border-left:5px solid var(--navy);padding:12px 14px;background:#fff;border-radius:6px;border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.kpi b{display:block;font-size:30px;font-weight:800;color:var(--navy);line-height:1.1}
+.kpi.red{border-left-color:var(--red)}.kpi.red b{color:var(--red)}
+.kpi.green{border-left-color:var(--green)}.kpi.green b{color:var(--green)}
+.kpi span{font-size:13px;color:var(--grey)}
+.tag{font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--blue);text-transform:uppercase}
+label{font-size:13px;font-weight:600;display:block;margin:8px 0 4px}
+input,select{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--border);border-radius:6px;background:#fff}
+input[type=range]{padding:0}
+.btn{all:unset;cursor:pointer;background:var(--navy);color:#fff;padding:9px 16px;border-radius:6px;font-weight:600;font-size:14px;display:inline-block;margin-top:10px}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px;font-weight:600}
+td{padding:8px;border-bottom:1px solid var(--border)}
+.st{font-weight:700;font-size:12px;padding:2px 8px;border-radius:4px}
+.st.lunas{background:#e3eedb;color:var(--green)}.st.jalan{background:var(--pale);color:var(--blue)}.st.tunggak{background:#fbe9ea;color:var(--red)}
+.big{font-size:42px;font-weight:800;color:var(--navy);line-height:1}
+.note{font-size:12.5px;color:var(--grey);background:var(--light);padding:10px 12px;border-radius:6px;margin-top:10px}
+.src{font-size:11.5px;color:var(--grey);margin-top:8px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+.chain{display:flex;gap:8px;align-items:stretch;margin-top:12px;flex-wrap:wrap}
+.chain div{flex:1;min-width:120px;background:var(--pale);border-radius:6px;padding:10px;font-size:13px}
+.chain div b{display:block;color:var(--navy)}
+.pg{display:none}.pg.on{display:block}
+.akarbox{display:flex;gap:10px;align-items:flex-start}
+.akarbox .c{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.res{font-size:15px;margin-top:10px}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:relative;height:auto}.g3,.g4,.g2,.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="logo">RIMBO<small>Register Utang Tanam Jalur</small></div>
+ <div class="nav" id="nav">
+  <button data-p="beranda" class="on"><span class="n">0</span><span>Beranda<span class="akar">Masalah dan tujuan</span></span></button>
+  <button data-p="daftar"><span class="n">1</span><span>Daftar<span class="akar">Akar 3 · tak tercatat</span></span></button>
+  <button data-p="utang"><span class="n">2</span><span>Utang Tanam<span class="akar">Akar 2 · aturan tak mengikat</span></span></button>
+  <button data-p="pantau"><span class="n">3</span><span>Pantau Geotag<span class="akar">Akar 3 · bukti tanam</span></span></button>
+  <button data-p="dosir"><span class="n">4</span><span>Dosir Cadangan<span class="akar">Indeks untuk UNESCO</span></span></button>
+  <button data-p="tumbuh"><span class="n">5</span><span>Kapan Menanam<span class="akar">Akar 1 · pohon lambat</span></span></button>
+ </div>
+ <div class="side-foot">Purwarupa esai BNEC 2026 · subtema Pendidikan dan Kebudayaan yang Berkelanjutan. Data desa dan jalur adalah <b>SIMULASI</b>.</div>
+</aside>
+
+<main>
+<!-- BERANDA -->
+<section class="pg on" id="beranda">
+ <div class="hero">
+  <div>
+   <div class="tag">Kuantan Singingi · Pacu Jalur</div>
+   <h1>Setiap jalur yang ditebang wajib meninggalkan pohon pengganti yang tercatat.</h1>
+   <p class="lead">RIMBO melekat pada pendaftaran festival. Pengurus jalur mendaftar, sistem menghitung utang tanam, pelajar membuktikan penanaman dengan foto <i>geotag</i>, lalu indeks cadangan dikirim sebagai bahan dosir UNESCO.</p>
+   <button class="btn" onclick="go('daftar')">Mulai dari pendaftaran jalur</button>
+   <button class="btn ghost" onclick="go('dosir')">Lihat indeks cadangan</button>
+  </div>
+  <div class="card">
+   <div class="tag">Jalur di Festival Tepian Narosa</div>
+   <svg viewBox="0 0 360 190" width="100%" id="barsvg"></svg>
+   <div class="src">Sumber: Mardiana (2025), RRI (2026)</div>
+  </div>
+ </div>
+ <div class="grid g4" style="margin-top:8px">
+  <div class="kpi red"><b>−10,5%</b><span>jalur 2025 ke 2026</span></div>
+  <div class="kpi"><b>41–59 th</b><span>waktu tumbuh ke diameter 70–100 cm</span></div>
+  <div class="kpi"><b>1.680</b><span>antrean pohon minimum 2026</span></div>
+  <div class="kpi red"><b>≤ 1,8%</b><span>indeks cadangan 2026</span></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h2>Tiga akar yang dijawab langsung oleh fitur</h2>
+  <div class="grid g3" style="margin-top:8px">
+   <div class="akarbox"><span class="c">1</span><div><b>Pohon tumbuh terlalu lama</b><br><span style="color:var(--grey);font-size:13px">Fitur <i>Kapan Menanam</i> menghitung tahun tanam paling lambat untuk jalur generasi berikutnya.</span></div></div>
+   <div class="akarbox"><span class="c">2</span><div><b>Aturan hemat tak mengikat</b><br><span style="color:var(--grey);font-size:13px">Fitur <i>Utang Tanam</i> mengubah aturan desa menjadi kewajiban saat daftar festival.</span></div></div>
+   <div class="akarbox"><span class="c">3</span><div><b>Pengganti tak tercatat</b><br><span style="color:var(--grey);font-size:13px">Fitur <i>Daftar</i> dan <i>Pantau</i> mencatat asal kayu dan membuktikan bibit dengan titik serta tanggal.</span></div></div>
+  </div>
+  <div class="chain">
+   <div><b>1 Daftar</b>silsilah jalur</div><div><b>2 Utang</b>1/p bibit</div><div><b>3 Pantau</b>foto geotag</div><div><b>4 Dosir</b>indeks cadangan</div>
+  </div>
+ </div>
+</section>
+
+<!-- DAFTAR -->
+<section class="pg" id="daftar">
+ <h1>RIMBO-Daftar <span class="sim">SIMULASI</span></h1>
+ <p class="lead">Register silsilah jalur. Setiap jalur yang didaftarkan ke festival membawa catatan asal kayu dan tertaut ke pohon penggantinya. Koordinat pohon siap tebang tidak ditampilkan agar register tidak menjadi peta pembalak.</p>
+ <div class="grid g2">
+  <div class="card">
+   <h2>Formulir pendaftaran jalur</h2>
+   <label>Nama jalur</label><input id="fNama" value="Bujang Rimbo Sentajo">
+   <label>Desa</label><select id="fDesa"></select>
+   <label>Jenis kayu</label><select id="fKayu"><option>Meranti Batu</option><option>Meranti Sabut</option><option>Balam Merah</option></select>
+   <label>Status jalur</label><select id="fBaru"><option value="1">Jalur baru, pohon ditebang tahun ini</option><option value="0">Jalur lama, sudah terdaftar</option></select>
+   <label>Asal pohon</label><select id="fAsal"><option>Hutan larangan desa</option><option>Hutan Lindung Sentajo, izin kehutanan</option><option>Kebun warga</option></select>
+   <button class="btn" onclick="daftar()">Daftarkan dan hitung utang</button>
+   <div class="res" id="fOut"></div>
+  </div>
+  <div class="card">
+   <h2>Register jalur</h2>
+   <table><thead><tr><th>Jalur</th><th>Desa</th><th>Tebang</th><th>Utang</th><th>Status</th></tr></thead><tbody id="reg"></tbody></table>
+   <div class="note">Status diumumkan terbuka. Tekanan sosial antardesa bekerja tanpa denda.</div>
+  </div>
+ </div>
+</section>
+
+<!-- UTANG -->
+<section class="pg" id="utang">
+ <h1>RIMBO-Utang <span class="sim">SIMULASI</span></h1>
+ <p class="lead">Kewajiban tanam = 1 pohon jadi dibagi peluang bibit bertahan sampai siap tebang (p). Nilai p diukur pada rintisan 2027. Geser p untuk melihat bagaimana utang berubah.</p>
+ <div class="grid g2">
+  <div class="card">
+   <label>Peluang bibit bertahan sampai siap tebang, p = <span id="pv"></span></label>
+   <input type="range" id="p" min="0.05" max="0.8" step="0.01" value="0.2">
+   <label>Jalur baru per tahun di seluruh festival</label>
+   <input type="range" id="jb" min="20" max="80" step="1" value="41">
+   <div class="grid g2" style="margin-top:14px">
+    <div class="kpi"><b id="uPer"></b><span>bibit per jalur baru</span></div>
+    <div class="kpi green"><b id="uAll"></b><span>bibit per tahun, semua jalur</span></div>
+   </div>
+   <div class="note">41 jalur baru per tahun = 204 jalur diganti tiap 5 tahun. 68 = tiap 3 tahun. Sumber aturan 3–5 tahun: Wibowo (2023).</div>
+  </div>
+  <div class="card">
+   <h2>Kapan utang dinyatakan lunas</h2>
+   <svg viewBox="0 0 420 200" width="100%">
+    <g font-family="Poppins" font-size="12">
+     <rect x="10" y="20" width="120" height="60" rx="6" fill="#15305C"/><text x="70" y="47" fill="#fff" text-anchor="middle" font-weight="700">Tertanam</text><text x="70" y="65" fill="#cfd9ea" text-anchor="middle">foto pertama</text>
+     <rect x="150" y="20" width="120" height="60" rx="6" fill="#2F6DB5"/><text x="210" y="47" fill="#fff" text-anchor="middle" font-weight="700">Terverifikasi</text><text x="210" y="65" fill="#e3ecf8" text-anchor="middle">titik di petak</text>
+     <rect x="290" y="20" width="120" height="60" rx="6" fill="#385723"/><text x="350" y="47" fill="#fff" text-anchor="middle" font-weight="700">Lunas</text><text x="350" y="65" fill="#e3eedb" text-anchor="middle">lewat masa rawan</text>
+     <path d="M130 50h18M270 50h18" stroke="#5F6672" stroke-width="2" marker-end="url(#ar)"/>
+     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5F6672"/></marker></defs>
+     <rect x="150" y="120" width="260" height="56" rx="6" fill="#fbe9ea" stroke="#A31621" stroke-dasharray="4 3"/><text x="280" y="145" fill="#A31621" text-anchor="middle" font-weight="700">Foto tak masuk petak atau terlambat</text><text x="280" y="163" fill="#A31621" text-anchor="middle">status menunggak, dicek petugas</text>
+     <path d="M210 80v38" stroke="#A31621" stroke-width="2" stroke-dasharray="4 3"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<!-- PANTAU -->
+<section class="pg" id="pantau">
+ <h1>RIMBO-Pantau <span class="sim">SIMULASI</span></h1>
+ <p class="lead">Pelajar pendamping mengunggah foto bibit. Sistem membaca koordinat dan tanggal dari foto, mencocokkan titik dengan poligon petak rimbo, lalu memberi status. Foto ragu dicek petugas lapangan.</p>
+ <div class="grid g2">
+  <div class="card">
+   <label>Unggah foto bibit (JPEG dengan GPS)</label>
+   <input type="file" id="foto" accept="image/jpeg">
+   <div class="note" id="exifOut">Belum ada foto. Bisa juga memakai contoh di bawah.</div>
+   <label>Atau isi titik secara manual</label>
+   <div class="grid g2"><input id="lat" value="-0.5420"><input id="lon" value="101.5130"></div>
+   <label>Tanggal foto</label><input type="date" id="tgl" value="2027-03-10">
+   <button class="btn" onclick="cek()">Periksa titik</button>
+   <button class="btn ghost" onclick="contoh(0)">Contoh di dalam petak</button>
+   <button class="btn ghost" onclick="contoh(1)">Contoh di luar petak</button>
+   <div class="res" id="pOut"></div>
+  </div>
+  <div class="card">
+   <div class="tag">Petak rimbo simulasi · bukan batas resmi</div>
+   <svg viewBox="0 0 400 300" width="100%" id="map" style="background:#f7faf5;border-radius:6px"></svg>
+   <div class="src">Poligon ilustratif untuk purwarupa. Peta wilayah administrasi pada esai memakai GADM v4.1.</div>
+  </div>
+ </div>
+</section>
+
+<!-- DOSIR -->
+<section class="pg" id="dosir">
+ <h1>RIMBO-Dosir</h1>
+ <p class="lead">Indeks cadangan = pohon pengganti hidup terverifikasi dibagi antrean minimum pohon yang harus sedang tumbuh. Nilai 1,0 berarti cadangan cukup. Angka di bawah diuji pada data nyata tiga festival.</p>
+ <div class="grid g2">
+  <div class="card">
+   <h2>Uji pada data nyata</h2>
+   <table><thead><tr><th>Tahun</th><th>Jalur</th><th>Antrean minimum</th><th>Indeks bila 30 bibit hidup</th></tr></thead><tbody id="uji"></tbody></table>
+   <div class="src">Sumber: Mardiana (2025), RRI (2026), Wibowo (2023), Kania dkk. (2026), olahan penulis</div>
+  </div>
+  <div class="card">
+   <h2>Gauge indeks 2026</h2>
+   <svg viewBox="0 0 300 170" width="100%" id="gauge"></svg>
+   <label>Coba tambah pohon pengganti hidup terverifikasi</label>
+   <input type="range" id="ph" min="30" max="2000" step="10" value="30">
+   <div class="res" id="gOut"></div>
+  </div>
+ </div>
+ <div class="card"><h2>Indeks per rayon <span class="sim">SIMULASI</span></h2><table><thead><tr><th>Rayon</th><th>Jalur</th><th>Pohon hidup</th><th>Antrean</th><th>Indeks</th></tr></thead><tbody id="rayon"></tbody></table>
+ <div class="note">Ringkasan per rayon dikirim ke Kementerian Kebudayaan sebagai bukti langkah pelindungan (R.3) dan partisipasi komunitas (R.4). Koordinat pohon siap tebang tidak ikut dikirim.</div></div>
+</section>
+
+<!-- TUMBUH -->
+<section class="pg" id="tumbuh">
+ <h1>Kapan Menanam</h1>
+ <p class="lead">Pohon jalur perlu diameter 70–100 cm. Dengan riap meranti 1,70 cm per tahun (Kania dkk., 2026) atau 1,38 cm per tahun (Khairunnisa dkk., 2022), waktu tumbuhnya 41 sampai 72 tahun.</p>
+ <div class="grid g2">
+  <div class="card">
+   <svg viewBox="0 0 440 280" width="100%" id="grow"></svg>
+   <div class="src">Sumber: Kania dkk. (2026), Khairunnisa dkk. (2022), Pebriandi dkk. (2024), olahan penulis</div>
+  </div>
+  <div class="card">
+   <label>Riap diameter (cm per tahun)</label><select id="riap"><option value="1.70">1,70 · Kania dkk. (2026)</option><option value="1.38">1,38 · Khairunnisa dkk. (2022)</option></select>
+   <label>Diameter minimum kayu jalur (cm)</label><select id="dmin"><option value="70">70</option><option value="100">100</option></select>
+   <label>Tahun tanam</label><input type="number" id="tt" value="2027" min="2025" max="2060">
+   <div class="grid g2" style="margin-top:12px">
+    <div class="kpi"><b id="wt"></b><span>tahun tumbuh</span></div>
+    <div class="kpi green"><b id="th"></b><span>jalur siap dibuat</span></div>
+   </div>
+   <div class="note" id="tNote"></div>
+  </div>
+ </div>
+</section>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(p){document.querySelectorAll('.pg').forEach(e=>e.classList.toggle('on',e.id===p));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));window.scrollTo(0,0)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+const fmt=(x,d=0)=>x.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const MAI=47.60/28;
+// bar
+(function(){const v=[[2024,225],[2025,228],[2026,204]];let s='';v.forEach(([y,n],i)=>{const h=(n-150)*1.6,x=40+i*110;s+=`<rect x="${x}" y="${160-h}" width="70" height="${h}" fill="${i==2?'#A31621':'#2F6DB5'}" rx="3"/><text x="${x+35}" y="${152-h}" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="16">${n}</text><text x="${x+35}" y="182" text-anchor="middle" font-family="Poppins" font-size="13">${y}</text>`});$('barsvg').innerHTML=s})();
+// daftar
+const DESA=['Pintu Gobang Kari','Sentajo','Koto Sentajo','Kampung Baru Sentajo','Muaro Sentajo','Teluk Kuantan'];
+DESA.forEach(d=>$('fDesa').insertAdjacentHTML('beforeend',`<option>${d}</option>`));
+let REG=[['Siposan Rimbo','Sentajo',2026,5,'jalan'],['Tuah Koto','Koto Sentajo',2025,5,'lunas'],['Langkah Bujang','Muaro Sentajo',2026,5,'tunggak'],['Singa Kuantan','Pintu Gobang Kari',2024,5,'lunas']];
+const SL={lunas:'Lunas',jalan:'Berjalan',tunggak:'Menunggak'};
+function drawReg(){$('reg').innerHTML=REG.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]} bibit</td><td><span class="st ${r[4]}">${SL[r[4]]}</span></td></tr>`).join('')}
+drawReg();
+function daftar(){const baru=$('fBaru').value==='1';const p=+$('p').value;const u=baru?Math.ceil(1/p):0;
+ REG.unshift([$('fNama').value,$('fDesa').value,baru?2026:2023,u,baru?'jalan':'lunas']);drawReg();
+ $('fOut').innerHTML=baru?`<b>Utang tanam: ${u} bibit ${$('fKayu').value}</b> di petak rimbo ${$('fDesa').value}. Status awal <span class="st jalan">Berjalan</span> sampai foto pertama terverifikasi.`:'Jalur lama tidak menambah utang baru. Silsilah tetap dicatat.'}
+// utang
+function utang(){const p=+$('p').value,jb=+$('jb').value;$('pv').textContent=fmt(p,2);$('uPer').textContent=Math.ceil(1/p);$('uAll').textContent=fmt(Math.ceil(1/p)*jb)}
+['p','jb'].forEach(i=>$(i).oninput=utang);utang();
+// pantau
+const PETAK=[[[60,60],[200,40],[250,120],[180,190],[70,160]],[[260,150],[360,140],[370,250],[270,260]]];
+const BB={lat0:-0.5300,lat1:-0.5600,lon0:101.4900,lon1:101.5500};
+const toXY=(lat,lon)=>[(lon-BB.lon0)/(BB.lon1-BB.lon0)*400,(lat-BB.lat0)/(BB.lat1-BB.lat0)*300];
+function inPoly([x,y],P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+let pts=[];
+function drawMap(){let s='';PETAK.forEach((P,i)=>{s+=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="#385723" fill-opacity=".18" stroke="#385723" stroke-width="2"/><text x="${P[0][0]+8}" y="${P[0][1]+22}" font-family="Poppins" font-size="13" font-weight="700" fill="#385723">Petak ${i+1}</text>`});
+ s+=`<path d="M0 280 C120 260 200 285 400 270" stroke="#2F6DB5" stroke-width="6" fill="none" opacity=".5"/><text x="300" y="292" font-family="Poppins" font-size="11" fill="#2F6DB5">sungai</text>`;
+ pts.forEach(p=>{s+=`<circle cx="${p.x}" cy="${p.y}" r="7" fill="${p.ok?'#385723':'#A31621'}" stroke="#fff" stroke-width="2"/>`});$('map').innerHTML=s}
+drawMap();
+function cek(){const lat=+$('lat').value,lon=+$('lon').value,t=$('tgl').value;const[x,y]=toXY(lat,lon);const ok=PETAK.some(P=>inPoly([x,y],P));const late=t&&t>'2027-06-30';pts.push({x,y,ok:ok&&!late});drawMap();
+ $('pOut').innerHTML=ok&&!late?`<span class="st lunas">Terverifikasi</span> Titik ${fmt(lat,4)}, ${fmt(lon,4)} berada di dalam petak dan tanggal ${t} sesuai jadwal pantau.`:`<span class="st tunggak">Perlu cek lapangan</span> ${ok?'Tanggal di luar jadwal pantau.':'Titik berada di luar petak rimbo.'} Petugas Disparbud memeriksa sampel.`}
+function contoh(i){$('lat').value=i?'-0.5520':'-0.5420';$('lon').value=i?'101.4990':'101.5130';$('tgl').value='2027-03-10';cek()}
+// EXIF GPS reader
+$('foto').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const g=exif(new DataView(r.result));if(g&&g.lat!=null){$('lat').value=g.lat.toFixed(5);$('lon').value=g.lon.toFixed(5);if(g.date)$('tgl').value=g.date;$('exifOut').textContent=`Foto terbaca: ${g.lat.toFixed(5)}, ${g.lon.toFixed(5)}${g.date?', '+g.date:''}`;cek()}else $('exifOut').textContent='Foto tidak memuat koordinat GPS. Aktifkan lokasi kamera atau isi titik manual.'};r.readAsArrayBuffer(f)};
+function exif(v){if(v.getUint16(0)!==0xFFD8)return null;let o=2;while(o<v.byteLength){const m=v.getUint16(o);if(m===0xFFE1){const s=o+10;const le=v.getUint16(s)===0x4949;const u16=a=>v.getUint16(a,le),u32=a=>v.getUint32(a,le);
+ const ifd=a=>{const n=u16(a),t={};for(let i=0;i<n;i++){const e=a+2+i*12;t[u16(e)]={type:u16(e+2),cnt:u32(e+4),off:e+8}}return t};
+ const rat=(e,k)=>{const b=s+u32(e.off);return u32(b+k*8)/u32(b+k*8+4)};
+ const str=e=>{const b=e.cnt>4?s+u32(e.off):e.off;let q='';for(let i=0;i<e.cnt-1;i++)q+=String.fromCharCode(v.getUint8(b+i));return q};
+ const t0=ifd(s+u32(s+4));let out={};
+ if(t0[0x8769]){const ex=ifd(s+u32(t0[0x8769].off));if(ex[0x9003]){const d=str(ex[0x9003]).slice(0,10).replace(/:/g,'-');out.date=d}}
+ if(t0[0x8825]){const g=ifd(s+u32(t0[0x8825].off));if(g[2]&&g[4]){const dm=e=>rat(e,0)+rat(e,1)/60+rat(e,2)/3600;out.lat=dm(g[2])*(str(g[1])==='S'?-1:1);out.lon=dm(g[4])*(str(g[3])==='W'?-1:1)}}
+ return out}o+=2+v.getUint16(o+2)}return null}
+// dosir
+const UJI=[[2024,225],[2025,228],[2026,204]];
+$('uji').innerHTML=UJI.map(([y,j])=>{const a=j/5*70/MAI;return `<tr><td>${y}</td><td>${j}</td><td>${fmt(a)}</td><td><b style="color:#A31621">${fmt(30/a,3)}</b></td></tr>`}).join('');
+const A26=204/5*70/MAI;
+function gauge(){const n=+$('ph').value,ix=Math.min(n/A26,1.2),ang=Math.PI*(1-Math.min(ix,1));const cx=150,cy=140,r=110;
+ const x=cx+r*Math.cos(ang),y=cy-r*Math.sin(ang);
+ $('gauge').innerHTML=`<path d="M40 140 A110 110 0 0 1 260 140" stroke="#DADDE3" stroke-width="22" fill="none"/><path d="M40 140 A110 110 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" stroke="${ix<1?'#A31621':'#385723'}" stroke-width="22" fill="none"/><text x="150" y="128" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="34" fill="#15305C">${fmt(n/A26,3)}</text><text x="150" y="160" text-anchor="middle" font-family="Poppins" font-size="12" fill="#5F6672">ambang 1,000</text>`;
+ $('gOut').innerHTML=`${fmt(n)} pohon hidup dari antrean minimum ${fmt(A26)}. ${n>=A26?'<span class="st lunas">Cadangan cukup</span>':'<span class="st tunggak">Kurang '+fmt(A26-n)+' pohon</span>'}`}
+$('ph').oninput=gauge;gauge();
+const RAY=[['Kuantan Tengah',62,40],['Sentajo Raya',38,12],['Benai',30,0],['Kuantan Hilir',41,5],['Pangean',33,0]];
+$('rayon').innerHTML=RAY.map(([r,j,h])=>{const a=j/5*70/MAI,ix=h/a;return `<tr><td>${r}</td><td>${j}</td><td>${h}</td><td>${fmt(a)}</td><td><b style="color:${ix<1?'#A31621':'#385723'}">${fmt(ix,3)}</b></td></tr>`}).join('');
+// tumbuh
+function grow(){const rp=+$('riap').value,d=+$('dmin').value,t=+$('tt').value;const w=d/rp;$('wt').textContent=fmt(w,1);$('th').textContent=Math.round(t+w);
+ $('tNote').innerHTML=`Bibit yang ditanam pada ${t} baru siap menjadi jalur sekitar ${Math.round(t+w)}. Setiap tahun menunda berarti jalur pengganti ikut mundur satu tahun.`;
+ let s='<g font-family="Poppins" font-size="11">';const X=a=>40+a*4.6,Y=dd=>250-dd*2.1;
+ s+=`<line x1="40" y1="250" x2="430" y2="250" stroke="#5F6672"/><line x1="40" y1="250" x2="40" y2="20" stroke="#5F6672"/>`;
+ [0,20,40,60,80].forEach(a=>s+=`<text x="${X(a)}" y="266" text-anchor="middle">${a}</text>`);s+=`<text x="235" y="279" text-anchor="middle">umur pohon (tahun)</text>`;
+ [70,100].forEach(dd=>s+=`<line x1="40" x2="430" y1="${Y(dd)}" y2="${Y(dd)}" stroke="#A31621" stroke-dasharray="5 4"/><text x="428" y="${Y(dd)-5}" text-anchor="end" fill="#A31621" font-weight="700">diameter ${dd} cm</text>`);
+ [[1.70,'#15305C'],[1.38,'#2F6DB5']].forEach(([r,c])=>{s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(84)}" y2="${Y(84*r)}" stroke="${c}" stroke-width="3" ${r==rp?'':'opacity=".35"'}/>`});
+ s+=`<circle cx="${X(28)}" cy="${Y(47.6)}" r="6" fill="#385723"/><text x="${X(28)+9}" y="${Y(47.6)+16}" fill="#385723" font-weight="700">umur 28 · 47,60 cm</text>`;
+ s+=`<circle cx="${X(w)}" cy="${Y(d)}" r="7" fill="#A31621"/><text x="${X(w)}" y="${Y(d)-12}" text-anchor="middle" font-weight="700" fill="#A31621">${fmt(w,1)} th</text></g>`;$('grow').innerHTML=s}
+['riap','dmin','tt'].forEach(i=>$(i).oninput=grow);grow();
+</script>
+</body>
+</html>
